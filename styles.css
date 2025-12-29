@@ -1,0 +1,899 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #F5F1E8;
+    color: #2C3E50;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background-color: #F5F1E8;
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #2C3E50;
+}
+
+.logo img {
+    border-radius: 50%;
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #2C3E50;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: #E67E22;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-btn, .cart-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background-color: #2C3E50;
+    color: white;
+}
+
+.book-table-btn {
+    background-color: #E67E22;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.book-table-btn:hover {
+    background-color: #D35400;
+}
+
+/* Hero Section */
+.hero {
+    padding: 120px 0 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.customer-count {
+    margin-bottom: 2rem;
+}
+
+.customer-text {
+    font-size: 0.9rem;
+    color: #7F8C8D;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #2C3E50;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #7F8C8D;
+    margin-bottom: 2rem;
+}
+
+.cta-btn {
+    background-color: #E67E22;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cta-btn:hover {
+    background-color: #D35400;
+}
+
+.hero-image {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.coffee-beans-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20 30c10-5 20 5 10 15-10 10-20 0-10-15z" fill="%23D4AF37" opacity="0.1"/></svg>'),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M70 20c8-3 15 3 8 12-7 8-15 0-8-12z" fill="%23D4AF37" opacity="0.1"/></svg>');
+    background-position: 10% 20%, 80% 60%;
+    background-repeat: no-repeat;
+    background-size: 100px 100px, 80px 80px;
+}
+
+/* Menu Section */
+.menu-section {
+    padding: 80px 0;
+    background-color: #F5F1E8;
+}
+
+.menu-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+}
+
+.menu-subtitle {
+    text-align: center;
+    color: #7F8C8D;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.menu-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background-color: #F39C12;
+    position: relative;
+}
+
+.menu-icon.hot::after {
+    content: "HOT";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #E74C3C;
+    color: white;
+    font-size: 0.6rem;
+    padding: 2px 4px;
+    border-radius: 8px;
+}
+
+.menu-icon.new::after {
+    content: "New";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #27AE60;
+    color: white;
+    font-size: 0.6rem;
+    padding: 2px 4px;
+    border-radius: 8px;
+}
+
+.menu-details {
+    flex: 1;
+}
+
+.menu-details h3 {
+    font-size: 1.2rem;
+    color: #2C3E50;
+    margin-bottom: 0.5rem;
+}
+
+.menu-details p {
+    color: #7F8C8D;
+    font-size: 0.9rem;
+}
+
+.menu-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2C3E50;
+}
+
+.view-menu-btn {
+    display: block;
+    margin: 0 auto;
+    background-color: #E67E22;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.view-menu-btn:hover {
+    background-color: #D35400;
+}
+
+/* Sustainability Section */
+.sustainability {
+    padding: 80px 0;
+    background-color: #F5F1E8;
+}
+
+.sustainability h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2C3E50;
+    margin-bottom: 3rem;
+}
+
+.sustainability-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.sustainability-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.sustainability-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.feature {
+    text-align: center;
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #E67E22;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+}
+
+.feature h3 {
+    font-size: 1.2rem;
+    color: #2C3E50;
+    margin-bottom: 0.5rem;
+}
+
+.feature p {
+    color: #7F8C8D;
+    font-size: 0.9rem;
+}
+
+/* Bestsellers Section */
+.bestsellers {
+    padding: 80px 0;
+    background-color: #F5F1E8;
+}
+
+.bestsellers h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2C3E50;
+    margin-bottom: 3rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #2C3E50;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.product-image {
+    margin-bottom: 1rem;
+}
+
+.product-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+}
+
+.product-price {
+    margin-bottom: 1rem;
+}
+
+.current-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2C3E50;
+}
+
+.original-price {
+    font-size: 0.9rem;
+    color: #7F8C8D;
+    text-decoration: line-through;
+    margin-left: 0.5rem;
+}
+
+.add-to-cart {
+    background-color: #E67E22;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: #D35400;
+}
+
+.visit-shop-btn {
+    display: block;
+    margin: 0 auto;
+    background-color: transparent;
+    color: #2C3E50;
+    border: 2px solid #2C3E50;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.visit-shop-btn:hover {
+    background-color: #2C3E50;
+    color: white;
+}
+
+/* Testimonials Section */
+/* ---------------------------------------------------------------------------
+   Generic Grid + Card styles
+   - Use `.card-grid` for a responsive layout using CSS Grid.
+   - Use `.card` for a simple, reusable card component (image, title, body, action).
+   Good for feature lists, team members, galleries, or product highlights.
+   --------------------------------------------------------------------------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0 3rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin: 0.9rem 1rem 0.35rem;
+    color: #2C3E50;
+}
+
+.card p {
+    color: #7F8C8D;
+    font-size: 0.95rem;
+    margin: 0 1rem 1rem;
+    flex: 1 0 auto;
+}
+
+.card-cta {
+    display: inline-block;
+    margin: 0 1rem 1rem;
+    padding: 0.55rem 1rem;
+    background-color: transparent;
+    color: #E67E22;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.testimonials {
+    padding: 80px 0;
+    background-color: #F5F1E8;
+}
+
+.testimonials h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+}
+
+.testimonials-subtitle {
+    text-align: center;
+    color: #7F8C8D;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.share-feedback-btn {
+    display: block;
+    margin: 0 auto 3rem;
+    background-color: #E67E22;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.testimonial-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.quote-icon {
+    font-size: 2rem;
+    color: #E67E22;
+    margin-bottom: 1rem;
+}
+
+.testimonial-card p {
+    color: #7F8C8D;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.testimonial-author img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.testimonial-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.nav-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: #E67E22;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.nav-btn.prev {
+    background-color: #BDC3C7;
+}
+
+/* Book a Table Section */
+.book-table {
+    padding: 80px 0;
+    background-color: #F5F1E8;
+}
+
+.book-table-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.booking-form h2 {
+    font-size: 2.5rem;
+    color: #2C3E50;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #2C3E50;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-bottom: 2px solid #BDC3C7;
+    background-color: transparent;
+    font-size: 1rem;
+    color: #2C3E50;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-bottom-color: #E67E22;
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: #E67E22;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #D35400;
+}
+
+.booking-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.booking-image img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Footer */
+.footer {
+    background-color: #F5F1E8;
+    padding: 60px 0 20px;
+    border-top: 1px solid #E8E8E8;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    color: #2C3E50;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.footer-section p {
+    color: #7F8C8D;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+    color: #7F8C8D;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #E67E22;
+}
+
+.newsletter {
+    display: flex;
+    margin-bottom: 1rem;
+}
+
+.newsletter input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #BDC3C7;
+    border-radius: 5px 0 0 5px;
+    border-right: none;
+}
+
+.newsletter button {
+    background-color: #E67E22;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+
+.copyright {
+    color: #7F8C8D;
+    font-size: 0.8rem;
+    margin-top: 1rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid #E8E8E8;
+    padding-top: 1rem;
+    text-align: right;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: #7F8C8D;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: #E67E22;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-content,
+    .sustainability-content,
+    .book-table-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .nav {
+        display: none;
+    }
+}
+/* Card Grid Demo Section */
+.card-grid-demo {
+    padding: 80px 0;
+    background-color: #F5F1E8;
+}
+
+.card-grid-demo h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+}
+
+.demo-subtitle {
+    text-align: center;
+    color: #7F8C8D;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    color: #2C3E50;
+    margin: 1.5rem 1.5rem 1rem;
+}
+
+.card p {
+    color: #7F8C8D;
+    margin: 0 1.5rem 1.5rem;
+    line-height: 1.6;
+}
+
+.card-cta {
+    display: inline-block;
+    color: #E67E22;
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 1.5rem 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.card-cta:hover {
+    color: #D35400;
+}
+
+/* Responsive adjustments for card grid */
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
